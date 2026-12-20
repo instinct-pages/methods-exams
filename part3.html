@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1b2430">
+<title>امتحان الجزء الثالث — Rules and Conventions of Academic Writing</title>
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  :root{
+    --ink:#1b2430; --ink2:#4a5568; --muted:#8a8578;
+    --paper:#f4f1ea; --card:#fffdf8; --line:#e2ddd0;
+    --gold:#b08d3f; --gold-l:#f3ead4;
+    --ok:#1c7a48; --ok-bg:#e9f5ee; --no:#b3352a; --no-bg:#fbeae8;
+  }
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",system-ui,-apple-system,sans-serif;
+    font-size:16px; line-height:1.55; -webkit-text-size-adjust:100%;
+    padding-bottom:32px;
+  }
+  header{
+    position:sticky; top:0; z-index:20;
+    background:var(--ink); color:#fff; padding:10px 16px 0;
+    box-shadow:0 2px 10px rgba(27,36,48,.18);
+  }
+  .bar{display:flex; align-items:center; gap:12px}
+  .bar-t{flex:1; min-width:0}
+  .bar-t b{display:block; font-size:15px; font-weight:600; letter-spacing:.2px}
+  .bar-t span{display:block; font-size:11.5px; color:#b9c0cc; margin-top:1px; direction:ltr; text-align:right}
+  .chip-score{
+    font-variant-numeric:tabular-nums; font-weight:700; font-size:15px;
+    background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.18);
+    border-radius:999px; padding:5px 12px; white-space:nowrap;
+    direction:ltr;
+  }
+  .chip-score i{font-style:normal; color:#9aa4b4; font-weight:600; font-size:12px}
+  .prog{height:3px; background:rgba(255,255,255,.14); margin:9px -16px 0}
+  .prog i{display:block; height:100%; width:0; background:var(--gold); transition:width .25s ease}
+  main{max-width:640px; margin:0 auto; padding:14px 12px 0}
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:14px 14px 15px; margin:0 0 12px;
+    box-shadow:0 1px 2px rgba(27,36,48,.04);
+  }
+  .intro h1{
+    font-size:18px; line-height:1.3; margin:0 0 4px; font-weight:700;
+    direction:ltr; text-align:left; font-family:Georgia,"Times New Roman",serif;
+  }
+  .intro .sub{margin:0 0 10px; font-size:12.5px; color:var(--muted)}
+  .intro p.hint{margin:0 0 12px; font-size:13.5px; color:var(--ink2)}
+  .revise{border-top:1px dashed var(--line); padding-top:11px}
+  .revise-h{font-size:12px; font-weight:700; color:var(--gold); letter-spacing:.4px; margin-bottom:7px}
+  .revise ul{list-style:none; margin:0; padding:0}
+  .revise li{display:flex; align-items:baseline; gap:8px; font-size:13px; padding:4px 0; border-bottom:1px solid #f0ece1}
+  .revise li:last-child{border-bottom:0}
+  .rv-n{direction:ltr; text-align:left; flex:1; font-weight:600}
+  .rv-p{color:var(--gold); font-weight:700; white-space:nowrap; font-size:12.5px}
+  .rv-c{color:var(--muted); font-size:11.5px; white-space:nowrap}
+  .save-note{margin:12px 0 0; font-size:12px; color:var(--muted)}
+  #restore{
+    display:none; background:var(--gold-l); border:1px solid #e3d5ac;
+    border-radius:12px; padding:10px 12px; margin:0 0 12px; font-size:13px;
+  }
+  #restore.on{display:block}
+  #restore b{font-weight:700}
+  #restore button{
+    background:none; border:0; color:var(--no); font:inherit; font-size:12.5px;
+    text-decoration:underline; padding:0; margin-inline-start:6px; cursor:pointer;
+  }
+  .q{scroll-margin-top:76px}
+  .q-top{display:flex; align-items:center; gap:9px; margin-bottom:9px}
+  .num{
+    flex:0 0 auto; width:27px; height:27px; border-radius:50%;
+    background:var(--ink); color:#fff; font-size:13px; font-weight:700;
+    display:flex; align-items:center; justify-content:center; font-variant-numeric:tabular-nums;
+  }
+  .q.done .num{background:var(--gold)}
+  .q.good .num{background:var(--ok)}
+  .q.bad .num{background:var(--no)}
+  .tag{
+    font-size:10.5px; color:var(--muted); direction:ltr; letter-spacing:.2px;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  .qt{
+    margin:0 0 11px; font-size:15.5px; line-height:1.5; direction:ltr;
+    text-align:left; color:var(--ink); font-weight:500;
+  }
+  .opts{display:flex; flex-direction:column; gap:8px}
+  .opt{
+    display:flex; align-items:flex-start; gap:9px; width:100%;
+    background:#fff; border:1.5px solid var(--line); border-radius:11px;
+    padding:10px 11px; font:inherit; font-size:14px; color:var(--ink);
+    text-align:left; direction:ltr; cursor:pointer;
+    transition:border-color .12s, background .12s;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .opt .k{
+    flex:0 0 auto; width:20px; height:20px; border-radius:6px; margin-top:1px;
+    background:#f1ede2; color:var(--ink2); font-size:11.5px; font-weight:700;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .opt .tx{flex:1; line-height:1.42}
+  .opt .mk{flex:0 0 auto; font-weight:700; font-size:14px; margin-top:1px}
+  .q.done .opt{cursor:default}
+  .q.done .opt:not(.ok):not(.no){opacity:.5}
+  .opt.ok{background:var(--ok-bg); border-color:var(--ok); color:#14563a}
+  .opt.ok .k{background:var(--ok); color:#fff}
+  .opt.no{background:var(--no-bg); border-color:var(--no); color:#7d241c}
+  .opt.no .k{background:var(--no); color:#fff}
+  .opt.tf .tx{font-family:Georgia,serif; font-size:15px}
+  .fb{display:none; margin-top:10px; border-radius:11px; padding:9px 11px; font-size:13px}
+  .fb.on{display:block}
+  .fb.ok{background:var(--ok-bg); border:1px solid #c9e6d5}
+  .fb.no{background:var(--no-bg); border:1px solid #f0cfca}
+  .fb .h{font-weight:700; font-size:12.5px; margin-bottom:3px}
+  .fb.ok .h{color:var(--ok)}
+  .fb.no .h{color:var(--no)}
+  .fb .key{
+    direction:ltr; text-align:left; font-weight:700; font-size:13px;
+    color:var(--ink); background:rgba(255,255,255,.55); border-radius:8px;
+    padding:5px 8px; margin-bottom:5px; line-height:1.4;
+  }
+  .fb .n{color:var(--ink2); unicode-bidi:plaintext; text-align:start; line-height:1.5}
+  .fb .src{
+    margin-top:6px; padding-top:6px; border-top:1px dashed rgba(0,0,0,.10);
+    font-family:Georgia,"Times New Roman",serif; font-size:12px; line-height:1.45;
+    color:#5c6472; font-style:italic;
+  }
+  .fb .pg{
+    display:inline-block; margin-top:6px; font-size:11.5px; font-weight:700;
+    color:var(--gold); background:#fbf6e8; border:1px solid #eee0bd;
+    border-radius:999px; padding:1px 9px;
+  }
+  .result{text-align:center; padding-top:18px}
+  .result h2{font-size:15px; margin:0 0 2px; font-weight:700}
+  .score-big{font-size:40px; font-weight:800; line-height:1.1; color:var(--ink); font-variant-numeric:tabular-nums; direction:ltr}
+  .score-big span{font-size:18px; color:var(--muted); font-weight:600}
+  .pct{font-size:13px; color:var(--muted); margin-top:2px}
+  .wrongs{margin:12px 0 0; font-size:13px; color:var(--ink2)}
+  .wchips{display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin-top:7px}
+  .wchip{
+    border:1px solid #f0cfca; background:var(--no-bg); color:var(--no);
+    border-radius:999px; padding:3px 10px; font-size:12px; font-weight:700;
+    text-decoration:none; font-variant-numeric:tabular-nums;
+  }
+  .wchip.ok{border-color:#c9e6d5; background:var(--ok-bg); color:var(--ok)}
+  .acts{display:flex; gap:8px; margin-top:14px; direction:rtl}
+  .btn{
+    flex:1; font:inherit; font-size:13.5px; font-weight:600; padding:11px 8px;
+    border-radius:11px; border:1.5px solid var(--ink); background:var(--ink); color:#fff;
+    cursor:pointer; -webkit-tap-highlight-color:transparent;
+  }
+  .btn.ghost{background:transparent; color:var(--ink2); border-color:var(--line)}
+  .btn:active{opacity:.85}
+  #toast{
+    position:fixed; left:50%; bottom:22px; transform:translate(-50%,20px);
+    background:var(--ink); color:#fff; font-size:13px; font-weight:600;
+    padding:10px 16px; border-radius:999px; opacity:0; pointer-events:none;
+    transition:opacity .2s, transform .2s; z-index:60; max-width:88vw; text-align:center;
+  }
+  #toast.on{opacity:1; transform:translate(-50%,0)}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <div class="bar-t">
+      <b>امتحان الجزء الثالث</b>
+      <span>Rules and Conventions of Academic Writing</span>
+    </div>
+    <div class="chip-score" id="scoreChip">0<i> / 30</i></div>
+  </div>
+  <div class="prog"><i id="progBar"></i></div>
+</header>
+
+<main>
+  <section class="card intro">
+    <h1>Part Three — Rules and Conventions of Academic Writing</h1>
+    <p class="sub">ص 43–57 · 30 سؤال · تصحيح فوري</p>
+    <p class="hint">اختار إجابة والسؤال بيصحح نفسه على طول: الصح أخضر والغلط أحمر، ومعاه الإجابة الصح ورقم الصفحة اللي تراجع منها.</p>
+    <div class="revise">
+      <div class="revise-h">راجع من هنا</div>
+      <ul>
+        <li><span class="rv-n">Academic Integrity</span><span class="rv-p">ص <bdi dir="ltr">43-44</bdi></span><span class="rv-c">٤ أسئلة</span></li>
+        <li><span class="rv-n">What is Plagiarism?</span><span class="rv-p">ص <bdi dir="ltr">45-46</bdi></span><span class="rv-c">٤ أسئلة</span></li>
+        <li><span class="rv-n">Types of Plagiarism</span><span class="rv-p">ص <bdi dir="ltr">47-49</bdi></span><span class="rv-c">١١ أسئلة</span></li>
+        <li><span class="rv-n">Frequently AQ</span><span class="rv-p">ص <bdi dir="ltr">50-53</bdi></span><span class="rv-c">٤ أسئلة</span></li>
+        <li><span class="rv-n">Preventing Plagiarism</span><span class="rv-p">ص <bdi dir="ltr">54-57</bdi></span><span class="rv-c">٧ أسئلة</span></li>
+      </ul>
+    </div>
+    <p class="save-note">إجاباتك بتتحفظ تلقائيًا على الموبايل، حتى لو عملت ريفريش أو قفلت الصفحة.</p>
+  </section>
+
+  <div id="restore"></div>
+
+  <section id="qs"></section>
+
+  <section class="card result" id="result">
+    <h2>نتيجتك</h2>
+    <div class="score-big" id="bigScore">0<span> / 30</span></div>
+    <div class="pct" id="pct">لسه ما جاوبتش</div>
+    <div class="wrongs" id="wrongBox"></div>
+    <div class="acts">
+      <button class="btn" id="copyBtn" type="button">انسخ نتيجتي</button>
+      <button class="btn ghost" id="resetBtn" type="button">ابدأ من جديد</button>
+    </div>
+  </section>
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var DATA = [{"sec":0,"p":"43","t":"mcq","q":"According to the book, how are integrity and documentation related?","o":["Documentation comes first; integrity matters only when sources are quoted.","Integrity applies to exams while documentation applies to research papers.","They are interrelated; without academic honesty, documenting sources has little meaning.","They are separate; documentation is a technical skill with no link to honesty."],"a":2,"n":"الكتاب: الأمانة والتوثيق مربوطين ببعض — من غير معايير أمانة أكاديمية، توثيق المصادر نفسه مالوش معنى.","en":"Integrity and documentation are interrelated. Without standards for academic honesty, documenting sources has little meaning.","name":"Academic Integrity"},{"sec":0,"p":"43","t":"tf","q":"The Undergraduate Catalog's definition of academic dishonesty includes obtaining or giving aid on an examination, having unauthorized prior knowledge of an examination, and doing work for another student.","o":["True","False"],"a":0,"n":"القائمة في الكتاب: الغش في الامتحان، معرفة سابقة غير مصرّح بيها، عمل شغل طالب تاني، والـ plagiarism — وكلها أمثلة مش حصر.","en":"Academic dishonesty includes but is not limited to obtaining or giving aid on an examination, having unauthorized prior knowledge of an examination, doing work for another student, and plagiarism.","name":"Academic Integrity"},{"sec":0,"p":"43-44","t":"mcq","q":"How does the book define plagiarism?","o":["the failure to list every source in a bibliography at the end of the paper","the presentation of another person's idea or product as one's own","the reuse of a paper the student wrote in an earlier course","the quotation of a source without naming the publisher"],"a":1,"n":"ده تعريف الكتاب للـ plagiarism، وهو الأساس اللي باقي الجزء كله مبني عليه.","en":"","name":"Academic Integrity"},{"sec":0,"p":"44","t":"mcq","q":"Which of the following is NOT one of the acts the book lists under plagiarism?","o":["Using charts, figures, illustrations or computer programs without citing the source","Paraphrasing ideas, conclusions or research without citing the source","Using part of a literary plot, poem or film without attributing it to its creator","Quoting a passage word for word and naming its author in the text"],"a":3,"n":"الاقتباس الحرفي مع ذكر المصدر مش سرقة. القائمة بتحصر: نسخ بدون توثيق، paraphrase بدون توثيق، أخذ charts/figures/programs، واستخدام plot أو poem أو film بدون نسبة لصاحبه.","en":"Plagiarism includes (but is not limited to) copying verbatim all or parts of another person's work; using phrases, charts, figures, illustrations, computer programs ... without citing the source; paraphrasing ideas, conclusions, or research without citing the source.","name":"Academic Integrity"},{"sec":1,"p":"45","t":"mcq","q":"According to Merriam-Webster, as the book quotes it, to \"plagiarize\" means:","o":["to steal and pass off another writer's ideas or words as your own","to summarize another writer's argument in your own words","to reuse a source that a classmate has already cited","to quote a passage without adding a comment of your own"],"a":0,"n":"ده تعريف Merriam-Webster اللي الكتاب بينقله، ومعاه commit literary theft.","en":"to steal and pass off (the ideas or words of another) as one's own ... to present as new and original an idea or product derived from an existing source.","name":"What is Plagiarism?"},{"sec":1,"p":"45","t":"mcq","q":"The book says plagiarism is \"an act of fraud\" because:","o":["it breaks the copyright law only when the writer earns money from it","it is punished more severely than any other form of dishonesty","it involves both stealing someone else's work and lying about it afterward","it always involves copying a whole text word for word from one source"],"a":2,"n":"الكتاب بيوصف السرقة الأكاديمية بالـ fraud: سرقة شغل حد + كذب بعدها.","en":"","name":"What is Plagiarism?"},{"sec":1,"p":"45","t":"tf","q":"According to the book, an idea is protected by copyright as soon as it is thought of, even if it is never recorded in any medium.","o":["True","False"],"a":1,"n":"الشرط في الكتاب: almost all forms of expression محمية as long as they are recorded in some media — كتاب أو ملف كمبيوتر. الفكرة اللي متسجلتش في وسيط مش محمية.","en":"Almost all forms of expression fall under copyright protection as long as they are recorded in some media (such as a book or a computer file).","name":"What is Plagiarism?"},{"sec":1,"p":"46","t":"mcq","q":"The book's \"Attention!\" warning says that changing the words of an original source:","o":["removes the need to cite the source once the wording has been changed","prevents plagiarism only when the new wording is shorter than the original","is the accepted method of paraphrasing in American universities","is not enough to prevent plagiarism if the idea is kept and not cited"],"a":3,"n":"تحذير الكتاب: تغيير الكلمات مش كفاية لو الفكرة الأساسية اتنقلت بدون citation.","en":"Changing the words of an original source is not sufficient to prevent plagiarism. If you have retained the essential idea of an original source, and have not cited it ... you have still plagiarized.","name":"What is Plagiarism?"},{"sec":2,"p":"47","t":"mcq","q":"A writer turns in another person's work, word for word, as his or her own. Which type of plagiarism is this?","o":["The Ghost Writer","The Photocopy","The Self-Stealer","The Poor Disguise"],"a":0,"n":"أول نوع في مجموعة sources not cited: بيقدّم شغل حد تاني كلمة بكلمة.","en":"The Ghost Writer: The writer turns in another's work, word-for-word, as his or her own.","name":"Types of Plagiarism"},{"sec":2,"p":"47","t":"tf","q":"The Photocopy is the writer who copies significant portions of text straight from a single source, without alteration.","o":["True","False"],"a":0,"n":"من مصدر واحد، ومن غير أي تغيير.","en":"The Photocopy: The writer copies significant portions of text straight from a single source, without alteration.","name":"Types of Plagiarism"},{"sec":2,"p":"47","t":"mcq","q":"The writer copies from several different sources, tweaking the sentences to make them fit together while keeping most of the original phrasing. Which type is this?","o":["The Labor of Laziness","The Potluck Paper","The Resourceful Citer","The Misinformer"],"a":1,"n":"من كذا مصدر، مع تعديل الجمل عشان تتركب، بس معظم الصياغة الأصلية باقية.","en":"The Potluck Paper: The writer tries to disguise plagiarism by copying from several different sources, tweaking the sentences to make them fit together while retaining most of the original phrasing.","name":"Types of Plagiarism"},{"sec":2,"p":"47","t":"tf","q":"The Poor Disguise keeps the essential content of the source but alters the paper's appearance by changing key words and phrases.","o":["True","False"],"a":0,"n":"نفس المحتوى، بس غير key words and phrases عشان يغيّر شكل الورقة.","en":"The Poor Disguise: Although the writer has retained the essential content of the source, he or she has altered the paper's appearance slightly by changing key words and phrases.","name":"Types of Plagiarism"},{"sec":2,"p":"47-48","t":"mcq","q":"The writer paraphrases most of the paper from other sources and makes it all fit together, instead of spending the same effort on original work. Which type is this?","o":["The Potluck Paper","The Too-Perfect Paraphrase","The Labor of Laziness","The Forgotten Footnote"],"a":2,"n":"paraphrase لمعظم الورقة من مصادر تانية، بدل ما يبذل نفس المجهود في شغل أصلي.","en":"The Labor of Laziness: The writer takes the time to paraphrase most of the paper from other sources and make it all fit together, instead of spending the same effort on original work.","name":"Types of Plagiarism"},{"sec":2,"p":"48","t":"tf","q":"The Self-Stealer borrows generously from sources written by other authors, violating the expectation of originality.","o":["True","False"],"a":1,"n":"النوع ده بياخد من شغله هو القديم (previous work)، مش من شغل مؤلفين تانيين — وده اللي بيخالف سياسات الأصالة.","en":"The Self-Stealer: The writer “borrows” generously from his or her previous work, violating policies concerning the expectation of originality adopted by most academic institutions.","name":"Types of Plagiarism"},{"sec":2,"p":"48","t":"mcq","q":"The writer names the author of a source but gives no specific information about where in the source the material is found. Which type is this?","o":["The Misinformer","The Forgotten Footnote","The Poor Disguise","The Perfect Crime"],"a":1,"n":"اسم المؤلف موجود، بس مكان المعلومة مش موجود — وده بيغطي على صور تانية من السرقة.","en":"The Forgotten Footnote: The writer mentions an author's name for a source, but neglects to include specific information on the location of the material referenced.","name":"Types of Plagiarism"},{"sec":2,"p":"48","t":"mcq","q":"\"The Misinformer\" is the writer who:","o":["provides no information about the sources and leaves the list empty","provides too much information about sources the reader does not need","provides inaccurate information about the sources, so they cannot be found","provides the right sources but quotes them without quotation marks"],"a":2,"n":"معلومات غلط عن المصادر، فبتخليها مستحيل تتلاقى.","en":"The Misinformer: The writer provides inaccurate information regarding the sources, making it impossible to find them.","name":"Types of Plagiarism"},{"sec":2,"p":"48","t":"mcq","q":"The writer cites the source properly but leaves text copied word for word, or close to it, without quotation marks. Which type is this?","o":["The Too-Perfect Paraphrase","The Forgotten Footnote","The Resourceful Citer","The Misinformer"],"a":0,"n":"citation موجود، بس النص المنسوخ حرفيًا بدون quotation marks — فهو بياخد credit لصياغة مش بتاعته.","en":"The Too-Perfect Paraphrase: The writer properly cites a source, but neglects to put in quotation marks text that has been copied word-for-word, or close to it.","name":"Types of Plagiarism"},{"sec":2,"p":"49","t":"mcq","q":"\"The Resourceful Citer\" is difficult to spot because:","o":["the writer quotes too much and cites nothing at all in the text","the writer cites the sources in the wrong style but the paper is original","the writer paraphrases well and adds a long list of sources","the writer cites all sources properly, yet the paper has almost no original work"],"a":3,"n":"كل المصادر متوثقة صح، بس مفيش شغل أصلي — وبيبان زي أي بحث كويس، عشان كده صعب يتكشف.","en":"The Resourceful Citer: The writer properly cites all sources, paraphrasing and using quotations appropriately. The catch? The paper contains almost no original work!","name":"Types of Plagiarism"},{"sec":2,"p":"49","t":"tf","q":"In \"The Perfect Crime\" the writer properly quotes and cites sources in some places, but paraphrases other arguments from those sources without citation, passing them off as his or her own analysis.","o":["True","False"],"a":0,"n":"quoting وciting في بعض الأماكن، وفي أماكن تانية paraphrase بدون citation ونسبه لنفسه.","en":"The Perfect Crime: the writer properly quotes and cites sources in some places, but goes on to paraphrase other arguments from those sources without citation.","name":"Types of Plagiarism"},{"sec":3,"p":"50","t":"mcq","q":"According to the book, you do NOT have to cite sources for:","o":["statistics produced by a single researcher in a recent published study","facts available from numerous sources and generally known to the public","ideas found on a website and reworded in your own sentences","any fact that can be stated in one short clear sentence"],"a":1,"n":"ده الـ common knowledge: متاح في مصادر كتير ومعروف للعامة. والكتاب بيضيف: لو مش متأكد، cite برضه.","en":"Facts that are readily available from numerous sources and generally known to the public are considered “common knowledge.” ... If you are unsure whether or not a fact is common knowledge, you should probably cite your source just to be safe.","name":"Frequently AQ"},{"sec":3,"p":"51","t":"mcq","q":"If the instructor believes a student has plagiarized, the book says the instructor must:","o":["send the evidence to the Academic Standing Committee and not grade the work until the case is resolved","give the student a zero on the paper and report the case after the final grades are released","ask the student to rewrite the paper first and send the evidence only if it fails again","refer the evidence to the class for a decision before the paper is graded or returned"],"a":0,"n":"المدرّس لازم يبعت الأدلة للـ Academic Standing Committee فورًا، وممنوع يصحح الشغل قبل ما الاتهام يتحل.","en":"she/he must immediately send the evidence of dishonesty to the Academic Standing Committee ... The instructor is not permitted to grade the work in question until the allegation has been resolved.","name":"Frequently AQ"},{"sec":3,"p":"52-53","t":"mcq","q":"The book condenses the \"fair use\" laws into rubrics. Two of them are the nature of your use and the amount you have used; the third is:","o":["the date on which the original was published","the number of sources your paper cites","the effect your use has on the original work","the grade the paper is expected to receive"],"a":2,"n":"التلات معايير: nature of your use، amount you've used، effect of your use on the original.","en":"The nature of your use. ... The amount you’ve used. ... The effect of your use on the original.","name":"Frequently AQ"},{"sec":3,"p":"51","t":"mcq","q":"If a student wishes to contest the charge and the investigative conclusion, the case will be heard by:","o":["the two Associate Deans in an informal educational hearing","the full Academic Standing Committee, in a formal session","the course instructor alone, with the evidence attached","the student's own department council, after the investigation ends"],"a":1,"n":"الاعتراض بيروح لـ formal session قدام الـ full Academic Standing Committee؛ أما الاعتراف فبيروح لـ informal educational hearing مع العميدين والمدرّس.","en":"If you wish to contest the charge and investigative conclusion, your case will be heard by the full Academic Standing Committee.","name":"Frequently AQ"},{"sec":4,"p":"54","t":"mcq","q":"The book's prevention checklist opens with the advice that the writer should:","o":["consult your instructor when you are unsure about plagiarism","plan the paper before you look for any sources at all","take notes in one colour for all of your sources","paraphrase every source so you can drop the citations"],"a":0,"n":"أول بند في checklist الوقاية: اسأل المدرّس لو مش متأكد من حاجة.","en":"A. Consult with your instructor — Have questions about plagiarism? ... you should ask your instructor.","name":"Preventing Plagiarism"},{"sec":4,"p":"54","t":"mcq","q":"Which step does the book call \"the first and most important step you can take toward preventing plagiarism\"?","o":["taking thorough notes from every source you read","planning your paper well before you begin","citing every source you read, even common knowledge","choosing sources that are easy to find again"],"a":1,"n":"الكتاب بيسمي planning أول وأهم خطوة، والـ outline أو الـ thesis بيحدد الحدود بين أفكارك وأفكار المصادر.","en":"Planning your paper well is the first and most important step you can take toward preventing plagiarism.","name":"Preventing Plagiarism"},{"sec":4,"p":"55","t":"tf","q":"According to the book, poor note-taking is only a problem of organisation; it does not lead to plagiarism.","o":["True","False"],"a":1,"n":"بالعكس: الكتاب بيقول poor note-taking بيوصل لـ improper citations وmisquotations، والاتنين صور من plagiarism.","en":"poor note-taking can lead to many problems – including improper citations and misquotations, both of which are forms of plagiarism!","name":"Preventing Plagiarism"},{"sec":4,"p":"55","t":"mcq","q":"The book says that citing a doubtful source, instead of weakening your paper, strengthens it by:","o":["shortening the paper and removing the need for your own analysis","hiding the fact that you relied on other sources","showing that you are processing ideas and adding to them","proving that the paper needs no further revision"],"a":2,"n":"citation بيقوّي الورقة: بيوضح إنك بتعالج الأفكار وتضيف عليها، وبيبرز أصالة أفكارك بالتفريق بينها وبين أفكار غيرك.","en":"this will actually strengthen your paper by: 1) showing that you are not just copying other ideas but are processing and adding to them ...","name":"Preventing Plagiarism"},{"sec":4,"p":"56","t":"mcq","q":"The book's example about the pronoun \"He\" in a sentence on Harold Bloom, James Joyce and Shakespeare shows that:","o":["vague pronouns can disguise the real source of an idea and cause inadvertent plagiarism","pronouns should be replaced by the full name whenever two writers are compared","the last name mentioned in the sentence is the one the reader will credit","a quotation should be followed by the name of the writer who said it"],"a":0,"n":"الضمير الغامض بيخلي القارئ مش عارف مين صاحب الفكرة — inadvertent plagiarism. لازم توضح مين قال إيه.","en":"ambiguity in your phrasing can often disguise the real source of any given idea, causing inadvertent plagiarism.","name":"Preventing Plagiarism"},{"sec":4,"p":"56","t":"mcq","q":"According to the book, a legitimate paraphrase:","o":["changes the words only, while keeping the sentence structure of the original","needs no citation at all, because the ideas are now written in your own words","shortens the original so that fewer quotations are needed in the finished paper","changes the words and the sentence structure, keeps the content, and still needs a citation"],"a":3,"n":"paraphrase = تغيير الكلمات + تركيب الجملة، من غير تغيير المحتوى، وبرضه محتاج citation.","en":"You must change both the words and the sentence structure of the original, without changing the content ... paraphrased passages still require citation.","name":"Preventing Plagiarism"},{"sec":4,"p":"57","t":"mcq","q":"In evaluating a web source, the book says you should start by finding out:","o":["how many visitors the page has had over the last year","whether the page uses a formal or an informal writing style","whether the page can be reached without a paid subscription","who wrote it, where they got their information, and when they wrote it"],"a":3,"n":"اعرف author الصفحة، منين جاب معلوماته، وامتى كتبها، وبعدها قيّم مصداقيته.","en":"make sure you know the author(s) of the page, where they got their information, and when they wrote it ... Then you should determine how credible you feel the source is.","name":"Preventing Plagiarism"}];
+  var KEY = "p3-exam-v1";
+  var N = DATA.length;
+  var answers = new Array(N).fill(null);
+  var qs = document.getElementById("qs");
+  var nodes = [];
+
+  function el(tag, cls, txt){
+    var d = document.createElement(tag);
+    if(cls) d.className = cls;
+    if(txt != null) d.textContent = txt;
+    return d;
+  }
+  function letters(i){ return "ABCD".charAt(i); }
+  var ARD = "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669";
+  function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return ARD.charAt(+d); }); }
+
+  function save(){
+    try{ localStorage.setItem(KEY, JSON.stringify({a:answers, ts:Date.now()})); return true; }
+    catch(e){ return false; }
+  }
+  function load(){
+    try{
+      var raw = localStorage.getItem(KEY);
+      if(!raw) return null;
+      var o = JSON.parse(raw);
+      return (o && Array.isArray(o.a)) ? o : null;
+    }catch(e){ return null; }
+  }
+  function clearStore(){ try{ localStorage.removeItem(KEY); }catch(e){} }
+
+  function buildAll(){
+    qs.innerHTML = "";
+    nodes = [];
+    DATA.forEach(function(q, qi){
+      var card = el("article", "card q");
+      card.id = "q" + (qi + 1);
+
+      var top = el("div", "q-top");
+      top.appendChild(el("span", "num", String(qi + 1)));
+      top.appendChild(el("span", "tag", q.name + " \u00b7 p. " + q.p));
+      card.appendChild(top);
+
+      card.appendChild(el("p", "qt", q.q));
+
+      var box = el("div", "opts");
+      q.o.forEach(function(txt, oi){
+        var b = el("button", "opt" + (q.t === "tf" ? " tf" : ""));
+        b.type = "button";
+        if(q.t !== "tf") b.appendChild(el("span", "k", letters(oi)));
+        b.appendChild(el("span", "tx", txt));
+        b.appendChild(el("span", "mk", ""));
+        b.addEventListener("click", function(){ pick(qi, oi); });
+        box.appendChild(b);
+      });
+      card.appendChild(box);
+
+      var fb = el("div", "fb");
+      card.appendChild(fb);
+
+      qs.appendChild(card);
+      nodes.push({card:card, opts:box.children, fb:fb});
+    });
+  }
+
+  function pick(qi, oi){
+    if(answers[qi] !== null) return;
+    answers[qi] = oi;
+    paint(qi);
+    save();
+    updateBar();
+    if(answers.indexOf(null) === -1){
+      window.setTimeout(function(){
+        document.getElementById("result").scrollIntoView({behavior:"smooth", block:"center"});
+      }, 420);
+    }
+  }
+
+  function paint(qi){
+    var q = DATA[qi], n = nodes[qi], a = answers[qi];
+    if(a === null || !n) return;
+    var right = (a === q.a);
+    n.card.classList.add("done", right ? "good" : "bad");
+    for(var i = 0; i < n.opts.length; i++){
+      var b = n.opts[i];
+      if(i === q.a){ b.classList.add("ok"); b.querySelector(".mk").textContent = "\u2713"; }
+      else if(i === a){ b.classList.add("no"); b.querySelector(".mk").textContent = "\u2717"; }
+      b.disabled = true;
+    }
+    var fb = n.fb;
+    fb.className = "fb on " + (right ? "ok" : "no");
+    fb.appendChild(el("div", "h", right ? "\u0635\u062d \u2713" : "\u063a\u0644\u0637 \u2717"));
+    if(!right){
+      var key = (q.t === "tf") ? (q.a === 0 ? "True" : "False") : (letters(q.a) + ") " + q.o[q.a]);
+      var kl = el("div", "key");
+      kl.setAttribute("dir", "ltr");
+      kl.textContent = key;
+      fb.appendChild(kl);
+    }
+    fb.appendChild(el("div", "n", q.n));
+    if(q.en){
+      var src = el("div", "src");
+      src.setAttribute("dir", "ltr");
+      src.textContent = "\u201c" + q.en + "\u201d";
+      fb.appendChild(src);
+    }
+    var pg = el("span", "pg");
+    pg.innerHTML = "\u0635 <bdi dir=\"ltr\">" + q.p + "</bdi>";
+    fb.appendChild(pg);
+  }
+
+  function score(){
+    var s = 0, done = 0, wrong = [];
+    answers.forEach(function(a, i){
+      if(a === null) return;
+      done++;
+      if(a === DATA[i].a) s++; else wrong.push(i + 1);
+    });
+    return {s:s, done:done, wrong:wrong};
+  }
+
+  function updateBar(){
+    var r = score();
+    document.getElementById("scoreChip").innerHTML = r.s + "<i> / " + N + "</i>";
+    document.getElementById("progBar").style.width = (r.done / N * 100) + "%";
+    document.getElementById("bigScore").innerHTML = r.s + "<span> / " + N + "</span>";
+    var pctEl = document.getElementById("pct");
+    if(r.done === 0){ pctEl.textContent = "\u0644\u0633\u0647 \u0645\u0627 \u062c\u0627\u0648\u0628\u062a\u0634"; }
+    else {
+      pctEl.textContent = ar(r.done) + " \u0645\u0646 " + ar(N) + " \u0645\u062a\u062c\u0627\u0648\u0628 \u00b7 " + ar(Math.round(r.s / N * 100)) + "\u066a" + (r.done < N ? " \u00b7 \u0643\u0645\u0651\u0644 \u0627\u0644\u0628\u0627\u0642\u064a" : "");
+    }
+    var wb = document.getElementById("wrongBox");
+    wb.innerHTML = "";
+    if(r.done === 0) return;
+    if(r.wrong.length === 0){
+      var ok = el("div", "wchips");
+      ok.appendChild(el("span", "wchip ok", "\u0643\u0644 \u0627\u0644\u0623\u0633\u0626\u0644\u0629 \u0635\u062d \ud83c\udf89"));
+      wb.appendChild(ok);
+      return;
+    }
+    wb.appendChild(el("div", "", "\u0627\u0644\u0623\u0633\u0626\u0644\u0629 \u0627\u0644\u063a\u0644\u0637 (" + ar(r.wrong.length) + ") \u2014 \u062f\u0648\u0633 \u0639\u0644\u0649 \u0627\u0644\u0631\u0642\u0645 \u062a\u0631\u0648\u062d \u0644\u0647:"));
+    var chips = el("div", "wchips");
+    r.wrong.forEach(function(num){
+      var a = el("a", "wchip", String(num));
+      a.href = "#q" + num;
+      chips.appendChild(a);
+    });
+    wb.appendChild(chips);
+  }
+
+  function resultText(){
+    var r = score();
+    var lines = [];
+    lines.push("\u0627\u0645\u062a\u062d\u0627\u0646 \u0627\u0644\u062c\u0632\u0621 \u0627\u0644\u062b\u0627\u0644\u062b \u2014 Rules and Conventions of Academic Writing (\u0635 43-57)");
+    lines.push("\u0627\u0644\u062f\u0631\u062c\u0629: " + r.s + " / " + N + " \u2014 " + Math.round(r.s / N * 100) + "%");
+    lines.push("\u0645\u062a\u062c\u0627\u0648\u0628: " + r.done + " \u0645\u0646 " + N);
+    lines.push(r.wrong.length ? ("\u0627\u0644\u0623\u0633\u0626\u0644\u0629 \u0627\u0644\u063a\u0644\u0637: " + r.wrong.join("\u060c ")) : "\u0643\u0644 \u0627\u0644\u0623\u0633\u0626\u0644\u0629 \u0635\u062d.");
+    return lines.join("\n");
+  }
+
+  function toast(msg){
+    var t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("on");
+    window.clearTimeout(toast._t);
+    toast._t = window.setTimeout(function(){ t.classList.remove("on"); }, 2100);
+  }
+
+  function copyText(txt){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(txt);
+    }
+    return new Promise(function(res, rej){
+      try{
+        var ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-1000px";
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, txt.length);
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        ok ? res() : rej(new Error("copy failed"));
+      }catch(e){ rej(e); }
+    });
+  }
+
+  function hardReset(){
+    answers = new Array(N).fill(null);
+    clearStore();
+    var box = document.getElementById("restore");
+    box.className = "";
+    box.innerHTML = "";
+    buildAll();
+    updateBar();
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+
+  document.getElementById("copyBtn").addEventListener("click", function(){
+    if(score().done === 0){ toast("\u062c\u0627\u0648\u0628 \u0627\u0644\u0623\u0648\u0644 \u0648\u0628\u0639\u062f\u064a\u0646 \u0627\u0646\u0633\u062e \u0627\u0644\u0646\u062a\u064a\u062c\u0629"); return; }
+    copyText(resultText()).then(function(){
+      toast("\u0627\u062a\u0646\u0633\u062e\u062a \u2014 \u0627\u0644\u0635\u0642\u0647\u0627 \u0641\u064a \u0627\u0644\u0634\u0627\u062a");
+    }).catch(function(){
+      toast("\u0627\u0644\u0646\u0633\u062e \u0645\u0634 \u0634\u063a\u0627\u0644\u060c \u0627\u062e\u062a\u0627\u0631 \u0627\u0644\u0646\u0635 \u0648\u0627\u0646\u0633\u062e\u0647");
+    });
+  });
+
+  document.getElementById("resetBtn").addEventListener("click", function(){
+    if(!window.confirm("\u062a\u0645\u0633\u062d \u0643\u0644 \u0625\u062c\u0627\u0628\u0627\u062a\u0643 \u0648\u062a\u0628\u062f\u0623 \u0645\u0646 \u0627\u0644\u0623\u0648\u0644\u061f")) return;
+    hardReset();
+  });
+
+  buildAll();
+  updateBar();
+
+  var saved = load();
+  if(saved){
+    var restored = 0;
+    saved.a.forEach(function(a, i){
+      if(typeof a === "number" && a >= 0 && a < DATA[i].o.length){ answers[i] = a; restored++; }
+    });
+    if(restored){
+      for(var i = 0; i < N; i++) if(answers[i] !== null) paint(i);
+      var r = score();
+      var box = document.getElementById("restore");
+      box.className = "on";
+      box.innerHTML = "\u0627\u0633\u062a\u0643\u0645\u0644\u062a \u0645\u062d\u0627\u0648\u0644\u062a\u0643 \u0627\u0644\u0645\u062d\u0641\u0648\u0638\u0629: <bdi dir=\"ltr\"><b>" + r.s + " / " + N + "</b></bdi> \u0635\u062d\u060c \u0648" + ar(r.done) + " \u0633\u0624\u0627\u0644 \u0645\u062a\u062c\u0627\u0648\u0628.";
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = "\u0627\u0645\u0633\u062d\u0647\u0627 \u0648\u0627\u0628\u062f\u0623 \u0645\u0646 \u0627\u0644\u0623\u0648\u0644";
+      b.addEventListener("click", function(){
+        if(!window.confirm("\u062a\u0645\u0633\u062d \u0643\u0644 \u0625\u062c\u0627\u0628\u0627\u062a\u0643 \u0648\u062a\u0628\u062f\u0623 \u0645\u0646 \u0627\u0644\u0623\u0648\u0644\u061f")) return;
+        hardReset();
+      });
+      box.appendChild(b);
+      updateBar();
+    }
+  }
+})();
+</script>
+</body>
+</html>
