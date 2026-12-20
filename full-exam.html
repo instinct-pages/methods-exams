@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1b2430">
+<title>امتحان شامل — مناهج البحث</title>
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  :root{
+    --ink:#1b2430; --ink2:#4a5568; --muted:#8a8578;
+    --paper:#f4f1ea; --card:#fffdf8; --line:#e2ddd0;
+    --gold:#b08d3f; --gold-l:#f3ead4;
+    --ok:#1c7a48; --ok-bg:#e9f5ee; --no:#b3352a; --no-bg:#fbeae8;
+  }
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",system-ui,-apple-system,sans-serif;
+    font-size:16px; line-height:1.55; -webkit-text-size-adjust:100%;
+    padding-bottom:32px;
+  }
+  header{
+    position:sticky; top:0; z-index:20;
+    background:var(--ink); color:#fff; padding:10px 16px 0;
+    box-shadow:0 2px 10px rgba(27,36,48,.18);
+  }
+  .bar{display:flex; align-items:center; gap:12px}
+  .bar-t{flex:1; min-width:0}
+  .bar-t b{display:block; font-size:15px; font-weight:600; letter-spacing:.2px}
+  .bar-t span{display:block; font-size:11.5px; color:#b9c0cc; margin-top:1px; direction:ltr; text-align:right}
+  .chip-score{
+    font-variant-numeric:tabular-nums; font-weight:700; font-size:15px;
+    background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.18);
+    border-radius:999px; padding:5px 12px; white-space:nowrap;
+    direction:ltr;
+  }
+  .chip-score i{font-style:normal; color:#9aa4b4; font-weight:600; font-size:12px}
+  .prog{height:3px; background:rgba(255,255,255,.14); margin:9px -16px 0}
+  .prog i{display:block; height:100%; width:0; background:var(--gold); transition:width .25s ease}
+  main{max-width:640px; margin:0 auto; padding:14px 12px 0}
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:14px 14px 15px; margin:0 0 12px;
+    box-shadow:0 1px 2px rgba(27,36,48,.04);
+  }
+  .intro h1{
+    font-size:18px; line-height:1.3; margin:0 0 4px; font-weight:700;
+    direction:ltr; text-align:left; font-family:Georgia,"Times New Roman",serif;
+  }
+  .intro .sub{margin:0 0 10px; font-size:12.5px; color:var(--muted)}
+  .intro p.hint{margin:0 0 12px; font-size:13.5px; color:var(--ink2)}
+  .revise{border-top:1px dashed var(--line); padding-top:11px}
+  .revise-h{font-size:12px; font-weight:700; color:var(--gold); letter-spacing:.4px; margin-bottom:7px}
+  .revise ul{list-style:none; margin:0; padding:0}
+  .revise li{display:flex; align-items:baseline; gap:8px; font-size:13px; padding:4px 0; border-bottom:1px solid #f0ece1}
+  .revise li:last-child{border-bottom:0}
+  .rv-n{direction:ltr; text-align:left; flex:1; font-weight:600}
+  .rv-p{color:var(--gold); font-weight:700; white-space:nowrap; font-size:12.5px}
+  .rv-c{color:var(--muted); font-size:11.5px; white-space:nowrap}
+  .save-note{margin:12px 0 0; font-size:12px; color:var(--muted)}
+  details.revise summary{
+    cursor:pointer; text-align:start; padding-inline-start:2px;
+    font-size:12px; font-weight:700; color:var(--gold); letter-spacing:.3px; margin-bottom:0;
+  }
+  details.revise[open] summary{margin-bottom:8px}
+  details.revise ul{margin-top:2px}
+  #restore{
+    display:none; background:var(--gold-l); border:1px solid #e3d5ac;
+    border-radius:12px; padding:10px 12px; margin:0 0 12px; font-size:13px;
+  }
+  #restore.on{display:block}
+  #restore b{font-weight:700}
+  #restore button{
+    background:none; border:0; color:var(--no); font:inherit; font-size:12.5px;
+    text-decoration:underline; padding:0; margin-inline-start:6px; cursor:pointer;
+  }
+  .q{scroll-margin-top:76px}
+  .q-top{display:flex; align-items:center; gap:9px; margin-bottom:9px}
+  .num{
+    flex:0 0 auto; width:27px; height:27px; border-radius:50%;
+    background:var(--ink); color:#fff; font-size:13px; font-weight:700;
+    display:flex; align-items:center; justify-content:center; font-variant-numeric:tabular-nums;
+  }
+  .q.done .num{background:var(--gold)}
+  .q.good .num{background:var(--ok)}
+  .q.bad .num{background:var(--no)}
+  .tag{
+    font-size:10.5px; color:var(--muted); direction:ltr; letter-spacing:.2px;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  .qt{
+    margin:0 0 11px; font-size:15.5px; line-height:1.5; direction:ltr;
+    text-align:left; color:var(--ink); font-weight:500;
+  }
+  .opts{display:flex; flex-direction:column; gap:8px}
+  .opt{
+    display:flex; align-items:flex-start; gap:9px; width:100%;
+    background:#fff; border:1.5px solid var(--line); border-radius:11px;
+    padding:10px 11px; font:inherit; font-size:14px; color:var(--ink);
+    text-align:left; direction:ltr; cursor:pointer;
+    transition:border-color .12s, background .12s;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .opt .k{
+    flex:0 0 auto; width:20px; height:20px; border-radius:6px; margin-top:1px;
+    background:#f1ede2; color:var(--ink2); font-size:11.5px; font-weight:700;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .opt .tx{flex:1; line-height:1.42}
+  .opt .mk{flex:0 0 auto; font-weight:700; font-size:14px; margin-top:1px}
+  .q.done .opt{cursor:default}
+  .q.done .opt:not(.ok):not(.no){opacity:.5}
+  .opt.ok{background:var(--ok-bg); border-color:var(--ok); color:#14563a}
+  .opt.ok .k{background:var(--ok); color:#fff}
+  .opt.no{background:var(--no-bg); border-color:var(--no); color:#7d241c}
+  .opt.no .k{background:var(--no); color:#fff}
+  .opt.tf .tx{font-family:Georgia,serif; font-size:15px}
+  .fb{display:none; margin-top:10px; border-radius:11px; padding:9px 11px; font-size:13px}
+  .fb.on{display:block}
+  .fb.ok{background:var(--ok-bg); border:1px solid #c9e6d5}
+  .fb.no{background:var(--no-bg); border:1px solid #f0cfca}
+  .fb .h{font-weight:700; font-size:12.5px; margin-bottom:3px}
+  .fb.ok .h{color:var(--ok)}
+  .fb.no .h{color:var(--no)}
+  .fb .key{
+    direction:ltr; text-align:left; font-weight:700; font-size:13px;
+    color:var(--ink); background:rgba(255,255,255,.55); border-radius:8px;
+    padding:5px 8px; margin-bottom:5px; line-height:1.4;
+  }
+  .fb .n{color:var(--ink2); unicode-bidi:plaintext; text-align:start; line-height:1.5}
+  .fb .src{
+    margin-top:6px; padding-top:6px; border-top:1px dashed rgba(0,0,0,.10);
+    font-family:Georgia,"Times New Roman",serif; font-size:12px; line-height:1.45;
+    color:#5c6472; font-style:italic;
+  }
+  .fb .pg{
+    display:inline-block; margin-top:6px; font-size:11.5px; font-weight:700;
+    color:var(--gold); background:#fbf6e8; border:1px solid #eee0bd;
+    border-radius:999px; padding:1px 9px;
+  }
+  .result{text-align:center; padding-top:18px}
+  .result h2{font-size:15px; margin:0 0 2px; font-weight:700}
+  .score-big{font-size:40px; font-weight:800; line-height:1.1; color:var(--ink); font-variant-numeric:tabular-nums; direction:ltr}
+  .score-big span{font-size:18px; color:var(--muted); font-weight:600}
+  .pct{font-size:13px; color:var(--muted); margin-top:2px}
+  .wrongs{margin:12px 0 0; font-size:13px; color:var(--ink2)}
+  .wchips{display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin-top:7px}
+  .wchip{
+    border:1px solid #f0cfca; background:var(--no-bg); color:var(--no);
+    border-radius:999px; padding:3px 10px; font-size:12px; font-weight:700;
+    text-decoration:none; font-variant-numeric:tabular-nums;
+  }
+  .wchip.ok{border-color:#c9e6d5; background:var(--ok-bg); color:var(--ok)}
+  .acts{display:flex; gap:8px; margin-top:14px; direction:rtl}
+  .btn{
+    flex:1; font:inherit; font-size:13.5px; font-weight:600; padding:11px 8px;
+    border-radius:11px; border:1.5px solid var(--ink); background:var(--ink); color:#fff;
+    cursor:pointer; -webkit-tap-highlight-color:transparent;
+  }
+  .btn.ghost{background:transparent; color:var(--ink2); border-color:var(--line)}
+  .btn:active{opacity:.85}
+  #toast{
+    position:fixed; left:50%; bottom:22px; transform:translate(-50%,20px);
+    background:var(--ink); color:#fff; font-size:13px; font-weight:600;
+    padding:10px 16px; border-radius:999px; opacity:0; pointer-events:none;
+    transition:opacity .2s, transform .2s; z-index:60; max-width:88vw; text-align:center;
+  }
+  #toast.on{opacity:1; transform:translate(-50%,0)}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <div class="bar-t">
+      <b>امتحان شامل — مناهج البحث</b>
+      <span>Methods of Research · الكتاب كامل</span>
+    </div>
+    <div class="chip-score" id="scoreChip">0<i> / 60</i></div>
+  </div>
+  <div class="prog"><i id="progBar"></i></div>
+</header>
+
+<main>
+  <section class="card intro">
+    <h1>Methods of Research — Comprehensive Exam</h1>
+    <p class="sub">الكتاب كامل · ص 3–132 · 60 سؤال · تصحيح فوري</p>
+    <p class="hint">اختار إجابة والسؤال بيصحح نفسه على طول: الصح أخضر والغلط أحمر، ومعاه الإجابة الصح ورقم الصفحة اللي تراجع منها.</p>
+    <details class="revise">
+      <summary class="revise-h">راجع من هنا — ٥ أجزاء و٢٩ قسم، بترتيب الكتاب</summary>
+      <ul>
+        <li><span class="rv-n">Preface</span><span class="rv-p">ص <bdi dir="ltr">3-4</bdi></span><span class="rv-c">٢ أسئلة</span></li>
+        <li><span class="rv-n">What is Academic Writing?</span><span class="rv-p">ص <bdi dir="ltr">6-7</bdi></span><span class="rv-c">٢ أسئلة</span></li>
+        <li><span class="rv-n">Genres in Academic Writing</span><span class="rv-p">ص <bdi dir="ltr">8</bdi></span><span class="rv-c">٢ أسئلة</span></li>
+        <li><span class="rv-n">Academic vs Non-academic Writing</span><span class="rv-p">ص <bdi dir="ltr">9</bdi></span><span class="rv-c">٢ أسئلة</span></li>
+        <li><span class="rv-n">The Structure of a Research Paper</span><span class="rv-p">ص <bdi dir="ltr">10-12</bdi></span><span class="rv-c">٢ أسئلة</span></li>
+        <li><span class="rv-n">Using Appropriate Tone and Style</span><span class="rv-p">ص <bdi dir="ltr">13</bdi></span><span class="rv-c">٢ أسئلة</span></li>
+        <li><span class="rv-n">What is a Research Paper?</span><span class="rv-p">ص <bdi dir="ltr">14-15</bdi></span><span class="rv-c">٢ أسئلة</span></li>
+        <li><span class="rv-n">Types of Research Papers</span><span class="rv-p">ص <bdi dir="ltr">16-18</bdi></span><span class="rv-c">٢ أسئلة</span></li>
+        <li><span class="rv-n">How to Write a Research Proposal</span><span class="rv-p">ص <bdi dir="ltr">19-25</bdi></span><span class="rv-c">٢ أسئلة</span></li>
+        <li><span class="rv-n">Common Errors in Research Writing</span><span class="rv-p">ص <bdi dir="ltr">27-38</bdi></span><span class="rv-c">٣ أسئلة</span></li>
+        <li><span class="rv-n">Redundant Pairs</span><span class="rv-p">ص <bdi dir="ltr">39-40</bdi></span><span class="rv-c">٢ أسئلة</span></li>
+        <li><span class="rv-n">Academic Integrity</span><span class="rv-p">ص <bdi dir="ltr">43-44</bdi></span><span class="rv-c">٢ أسئلة</span></li>
+        <li><span class="rv-n">What is Plagiarism?</span><span class="rv-p">ص <bdi dir="ltr">45-46</bdi></span><span class="rv-c">٢ أسئلة</span></li>
+        <li><span class="rv-n">Types of Plagiarism</span><span class="rv-p">ص <bdi dir="ltr">47-49</bdi></span><span class="rv-c">٢ أسئلة</span></li>
+        <li><span class="rv-n">Frequently AQ</span><span class="rv-p">ص <bdi dir="ltr">50-53</bdi></span><span class="rv-c">٢ أسئلة</span></li>
+        <li><span class="rv-n">Preventing Plagiarism</span><span class="rv-p">ص <bdi dir="ltr">54-57</bdi></span><span class="rv-c">٢ أسئلة</span></li>
+        <li><span class="rv-n">Quoting Material</span><span class="rv-p">ص <bdi dir="ltr">59-62</bdi></span><span class="rv-c">٢ أسئلة</span></li>
+        <li><span class="rv-n">Quoting within Quotes</span><span class="rv-p">ص <bdi dir="ltr">63-64</bdi></span><span class="rv-c">٢ أسئلة</span></li>
+        <li><span class="rv-n">Quotations</span><span class="rv-p">ص <bdi dir="ltr">65-70</bdi></span><span class="rv-c">٢ أسئلة</span></li>
+        <li><span class="rv-n">Quick Citation Overview</span><span class="rv-p">ص <bdi dir="ltr">71-72</bdi></span><span class="rv-c">٢ أسئلة</span></li>
+        <li><span class="rv-n">What is Citation?</span><span class="rv-p">ص <bdi dir="ltr">73-74</bdi></span><span class="rv-c">٢ أسئلة</span></li>
+        <li><span class="rv-n">How Do I Cite Sources?</span><span class="rv-p">ص <bdi dir="ltr">75</bdi></span><span class="rv-c">٢ أسئلة</span></li>
+        <li><span class="rv-n">Citing Sources</span><span class="rv-p">ص <bdi dir="ltr">78-79</bdi></span><span class="rv-c">٢ أسئلة</span></li>
+        <li><span class="rv-n">What are Footnotes?</span><span class="rv-p">ص <bdi dir="ltr">81-84</bdi></span><span class="rv-c">٢ أسئلة</span></li>
+        <li><span class="rv-n">Choosing Your Style</span><span class="rv-p">ص <bdi dir="ltr">90-100</bdi></span><span class="rv-c">٣ أسئلة</span></li>
+        <li><span class="rv-n">Non-traditional Sources in MLA</span><span class="rv-p">ص <bdi dir="ltr">110-113</bdi></span><span class="rv-c">٢ أسئلة</span></li>
+        <li><span class="rv-n">How to Cite Sources in MLA</span><span class="rv-p">ص <bdi dir="ltr">119-123</bdi></span><span class="rv-c">٢ أسئلة</span></li>
+        <li><span class="rv-n">What Pages Do I Need?</span><span class="rv-p">ص <bdi dir="ltr">124-128</bdi></span><span class="rv-c">٢ أسئلة</span></li>
+        <li><span class="rv-n">How to Format a Paper in MLA</span><span class="rv-p">ص <bdi dir="ltr">129-132</bdi></span><span class="rv-c">٢ أسئلة</span></li>
+      </ul>
+    </details>
+    <p class="save-note">إجاباتك بتتحفظ تلقائيًا على الموبايل، حتى لو عملت ريفريش أو قفلت الصفحة.</p>
+  </section>
+
+  <div id="restore"></div>
+
+  <section id="qs"></section>
+
+  <section class="card result" id="result">
+    <h2>نتيجتك</h2>
+    <div class="score-big" id="bigScore">0<span> / 60</span></div>
+    <div class="pct" id="pct">لسه ما جاوبتش</div>
+    <div class="wrongs" id="wrongBox"></div>
+    <div class="acts">
+      <button class="btn" id="copyBtn" type="button">انسخ نتيجتي</button>
+      <button class="btn ghost" id="resetBtn" type="button">ابدأ من جديد</button>
+    </div>
+  </section>
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var DATA = [{"sec":0,"p":"3-4","t":"mcq","q":"The preface uses George Orwell's words “Good prose is like a windowpane” to make the point that:","o":["the reader should look through the writing to the ideas behind","the writing should be decorative and elaborate to hold attention","grammar and spelling matter more than the ideas expressed","academic writing is easier to master than cleaning a window"],"a":0,"n":"المقدمة: القارئ لازم يشوف الأفكار من ورا الكتابة، ومشاكل الـ paragraph structure أو الـ spelling بتبقى زي البقع على الشباك.","en":"you want your reader to 'look through' the writing to the ideas behind.","name":"Preface"},{"sec":0,"p":"3-4","t":"tf","q":"According to the preface, the purpose of the course is twofold: to help students understand the distinctions between academic and scholarly writing, and to provide them with a resource for maintaining and improving their skills in crafting scholarly discourse.","a":0,"n":"ده نص المقدمة: الهدفين مذكورين بالحرف في آخر صفحة.","en":"The purpose of this course is twofold: (1) to aid students in understanding the distinctions between academic and scholarly writing and (2) to provide students with a resource for maintaining and improving their skills in crafting scholarly discourse.","o":["True","False"],"name":"Preface"},{"sec":1,"p":"6-7","t":"mcq","q":"Academic writing, as the book defines it, refers to:","o":["the creative and fictional writing students produce for self-expression","all writing tasks assigned to students for the purpose of study at the college level","the informal and non-technical writing expected of school students","the research papers that graduate students write for publication"],"a":1,"n":"تعريف الكتاب حرفيًا: كل الكتابة المطلوبة من الطالب بغرض الدراسة في الجامعة، وهي formal ومختلفة عن الـ creative writing.","en":"Academic writing generally refers to all writing tasks assigned to students for the purpose of study at the college level.","name":"What is Academic Writing?"},{"sec":1,"p":"6-7","t":"tf","q":"According to the book, free writing means writing continuously without worrying about correctness, grammar mistakes, or logical order.","a":0,"n":"ده أول prerequisite في القائمة: Start free writing.","en":"Start free writing: Write continuously without worrying about the correctness, grammar mistakes, or logical order.","o":["True","False"],"name":"What is Academic Writing?"},{"sec":2,"p":"8","t":"mcq","q":"According to the book, which genre do most academies use to assess students' progress?","o":["the research paper","the case study","the essay","the dissertation"],"a":2,"n":"الكتاب: Most academies use essays to assess students' progress.","en":"Most academies use essays to assess students' progress.","name":"Genres in Academic Writing"},{"sec":2,"p":"8","t":"mcq","q":"The main purpose of the review of literature as an academic writing activity is to:","o":["present new findings from your own research","explain the methodology you followed","assess the progress of the students in the course","display your knowledge of the subject"],"a":3,"n":"الـ literature review = ملخص للكتابات السابقة، والهدف الأساسي منه إنه يعرض معرفتك بالموضوع.","en":"The main purpose of review of literature as an academic writing activity is to display your knowledge of the subject.","name":"Genres in Academic Writing"},{"sec":3,"p":"9","t":"mcq","q":"In the table of academic and non-academic writing, “precise figures” in the academic column is matched in the non-academic column by:","o":["approximate figures","no tables and figures at all","personal stories or impressions","informal phrases and slangs"],"a":0,"n":"الجدول بيقابل precise figures بـ approximate figures، وده الفرق اللي بيتسأل عنه في الجدول ده.","en":"Precise figures. | Approximate figures","name":"Academic vs Non-academic Writing"},{"sec":3,"p":"9","t":"mcq","q":"In the same table, the academic writer states a stand on the issue “without expressions like I think, In my view”. The non-academic writer, by contrast:","o":["supports every claim with expert sources","expresses opinion directly as “I”","uses signal words to show the organisation","refers to other writers' ideas in paraphrases"],"a":1,"n":"في العمود غير الأكاديمي: Author expresses opinion directly as 'I' — عكس الأكاديمي اللي بيقول رأيه من غير ما يقول I think.","en":"Author expresses opinion directly as 'I'","name":"Academic vs Non-academic Writing"},{"sec":4,"p":"10-12","t":"mcq","q":"Your introduction, the book says, should accomplish two things: it should declare your argument, and it should:","o":["summarise the conclusion that the paper will reach","list the sources you consulted in the order you used them","place your argument within the larger, ongoing conversation about your topic","state the methodology you followed in the research"],"a":2,"n":"الـ introduction بيعمل حاجتين: يعلن الـ argument، ويحطه جوه الحوار الأكبر الدائر حول الموضوع.","en":"Your introduction should accomplish two things: it should declare your argument, and it should place your argument within the larger, ongoing conversation about your topic.","name":"The Structure of a Research Paper"},{"sec":4,"p":"10-12","t":"tf","q":"According to the book, a prefabricated model exists that will provide adequate structure for the academic argument.","a":1,"n":"بالعكس: الكتاب بيقول No prefab model exists، والـ structure بتتحدد بالـ content نفسه.","en":"No prefab model exists that will provide adequate structure for the academic argument.","o":["True","False"],"name":"The Structure of a Research Paper"},{"sec":5,"p":"13","t":"mcq","q":"The book says the tone of an academic paper must be:","o":["impersonal and detached from the reader at all times","informal and conversational, so that the reader feels at home","technical and specialised, to match the discipline of the paper","inviting to the reader, even while it maintains an appropriate academic style"],"a":3,"n":"الـ tone لازم يكون inviting للقارئ وفي نفس الوقت محافظ على الـ academic style.","en":"The tone of an academic paper, then, must be inviting to the reader, even while it maintains an appropriate academic style.","name":"Using Appropriate Tone and Style"},{"sec":5,"p":"13","t":"tf","q":"The book says a professor is less delighted when a writer has inflated his prose, pumped up his page count, or used complex terms that he did not take enough time to understand.","a":0,"n":"الكتاب بيوصف القارئ (الأستاذ) بأنه بيتضايق من نفخ الكلام وزيادة الصفحات والمصطلحات اللي الكاتب نفسه مش فاهمها.","en":"she is less delighted when you have inflated your prose, pumped up your page count, or used complex terms that you didn't take enough time to understand and use appropriately.","o":["True","False"],"name":"Using Appropriate Tone and Style"},{"sec":6,"p":"14-15","t":"mcq","q":"The major difference between a research paper and a thesis, as the book puts it, is that the research paper:","o":["presents facts that have already been researched and explained by others","is longer and takes multiple years to complete","is written under the supervision of a professor","is graded as a separate module from the course"],"a":0,"n":"الـ research paper بيعرض حقائق ابحثها وشرحها غيرك، أما الـ thesis فبيبدأ بسؤال علمي ويوصل لنتائج جديدة.","en":"the former presents certain facts that have already been researched and explained by others, whereas the latter starts with a certain scholarly question or statement, which then leads to further research and new findings.","name":"What is a Research Paper?"},{"sec":6,"p":"14-15","t":"tf","q":"According to the book, unlike essays, which are often based largely on opinion, research papers are based in fact.","a":0,"n":"الفرق الجوهري: المقال opinion، والبحث facts.","en":"Unlike essays, which are often based largely on opinion and are written from the author's point of view, research papers are based in fact.","o":["True","False"],"name":"What is a Research Paper?"},{"sec":7,"p":"16-18","t":"mcq","q":"In which type of research paper does the writer pose a question, collect relevant data from other researchers, analyse their different viewpoints, and stay neutral?","o":["the argumentative research paper","the analytical research paper","the definition paper","the interpretative paper"],"a":1,"n":"الـ analytical: سؤال + بيانات من باحثين تانيين + تحليل وجهات النظر + حياد تام.","en":"In an analytical research paper you pose a question and then collect relevant data from other researchers to analyze their different viewpoints ... It is important to stay neutral.","name":"Types of Research Papers"},{"sec":7,"p":"16-18","t":"mcq","q":"The definition paper is one that:","o":["presents two sides of a controversial issue and then favours one of them","traces the probable results of a specific action and answers Why and What","solely describes facts or objective arguments, leaving those facts unanalyzed","requires the writer to conduct a survey among a group of respondents"],"a":2,"n":"الـ definition paper: حقائق فقط، بدون رأي شخصي، ومن غير تحليل — الهدف معلومات بس.","en":"The definition paper solely describes facts or objective arguments without using any personal emotion or opinion of the author. Its only purpose is to provide information ... but leave those facts unanalyzed.","name":"Types of Research Papers"},{"sec":8,"p":"19-25","t":"mcq","q":"The book describes the research proposal as essentially your:","o":["summary of the research you have already completed","literature review written before the thesis begins","contract with the supervisor who will grade the thesis","“pitch” to secure funding for your research"],"a":3,"n":"الـ proposal = الـ pitch اللي بتقنع بيه الجهة إنك ومشروعك يستحقوا الاستثمار فيهم.","en":"When you're trying to find someone to fund your Ph.D. research, a research proposal is essentially your “pitch”.","name":"How to Write a Research Proposal"},{"sec":8,"p":"19-25","t":"mcq","q":"Which section of the proposal answers the question “who else is talking about your proposed research topic”?","o":["the literature review","the introduction","the research design","the implications"],"a":0,"n":"الـ literature review هو اللي بيجاوب على السؤال ده، وبيثبت إن بحثك هيكمل حوار قائم.","en":"The literature review section answers the question who else is talking about your proposed research topic.","name":"How to Write a Research Proposal"},{"sec":9,"p":"27-38","t":"mcq","q":"In the book's rules on numbers and dates, numbers below one hundred are usually:","o":["presented by digits","written in full","spelled out only at the start of a sentence","rounded to the nearest ten"],"a":1,"n":"تحت المية بتتكتب بالحروف (Ten students)، وفوق المية ممكن بالأرقام (400 databases).","en":"Numbers below one hundred are usually written in full ... Numbers above one hundred may be presented by digits.","name":"Common Errors in Research Writing"},{"sec":9,"p":"27-38","t":"tf","q":"According to the book, “i.e.” is the abbreviation for the Latin term “exempli gratia”.","a":1,"n":"الـ e.g. هي exempli gratia، أما i.e. فهي id est ومعناها that is to say — والكتاب بيحذر من الخلط بينهم.","en":"“i.e.” is an abbreviation for the Latin phrase “id est” and means “that is to say” or “in other words”.","o":["True","False"],"name":"Common Errors in Research Writing"},{"sec":9,"p":"27-38","t":"mcq","q":"The book says that in academic work the passive voice is:","o":["always clumsy, and to be avoided in essays and reports","acceptable only in the introduction and the conclusion","wholly appropriate when the goal is to present a set of arguments in an unbiased way","a mark of journalese, like exaggeration and sensational style"],"a":2,"n":"الـ passive مقبول تمامًا في الشغل الأكاديمي لما الهدف يكون عرض حجة بدون تحيّز، وكمان بيسمح بجمل قصيرة ومرتبة.","en":"in academic work the use of the passive voice is wholly appropriate when the goal is to present a set of arguments in an unbiased way. It also permits the construction of short, neat sentences.","name":"Common Errors in Research Writing"},{"sec":10,"p":"39-40","t":"mcq","q":"The book uses the phrase “completely finish” as an example of a redundant pair because:","o":["complete is the more formal of the two words","the adverb should come after the verb, not before it","both words are needed to give the sentence emphasis","finish already implies complete"],"a":3,"n":"قاعدة الكتاب: كتير من الكلمات بتستلزم بعضها؛ finish معناها complete، فإضافة completely زيادة.","en":"Many pairs of words imply each other. Finish implies complete, so the phrase completely finish is redundant in most cases.","name":"Redundant Pairs"},{"sec":10,"p":"39-40","t":"mcq","q":"Which of these is one of the redundant pairs listed in the book?","o":["final outcome","final decision","main outcome","expected outcome"],"a":0,"n":"القائمة فيها: end result, final outcome, past history, free gift, very unique ... كلها كلمات بتكرر معنى بعضها.","en":"end result   final outcome   free gift   past history   unexpected surprise","name":"Redundant Pairs"},{"sec":11,"p":"43-44","t":"mcq","q":"The book says the policies on academic integrity are of special interest to writers because they describe plagiarism as:","o":["a minor offence that the course instructor handles alone","an act of academic dishonesty that frequently occurs in writing","a violation of copyright law that is punished by the courts only","a failure of grammar and referencing style in the final draft"],"a":1,"n":"السياسات دي مهمة للكاتب لأنها بتوصف الـ plagiarism كـ act of academic dishonesty بيحصل كتير في الكتابة.","en":"These policies are of special interest to writers because they describe the act of plagiarism as an act of academic dishonesty that frequently occurs in writing.","name":"Academic Integrity"},{"sec":11,"p":"43-44","t":"tf","q":"According to the book, using part of a musical score or another artistic product without attributing the work to its creator is not treated as plagiarism.","a":1,"n":"بالعكس، ده مذكور صريح في قائمة اللي بيعتبر plagiarism: استخدام plot أو poem أو film أو musical score بدون نسبة لصاحبه.","en":"using all or part of a literary plot, poem, film, musical score, or other artistic product without attributing the work to its creator.","o":["True","False"],"name":"Academic Integrity"},{"sec":12,"p":"45-46","t":"mcq","q":"According to the book, in the United States the expression of original ideas is considered:","o":["common knowledge as soon as it has been published in a book","the property of the publisher rather than of the author","intellectual property, protected by copyright laws just like original inventions","free to use by anyone who mentions the name of the source"],"a":2,"n":"الكتاب: التعبير عن الأفكار الأصلية = intellectual property، ومحمي بقوانين الـ copyright زي الاختراعات.","en":"the expression of original ideas is considered intellectual property, and is protected by copyright laws, just like original inventions.","name":"What is Plagiarism?"},{"sec":12,"p":"45-46","t":"tf","q":"The book lists copying so many words or ideas from a source that it makes up the majority of your work as plagiarism only when you give no credit to the source.","a":1,"n":"القائمة بتقول whether you give credit or not — يعني لو أكتر شغل الورقة منقول، تفضل سرقة حتى لو وثّقت.","en":"copying so many words or ideas from a source that it makes up the majority of your work, whether you give credit or not","o":["True","False"],"name":"What is Plagiarism?"},{"sec":13,"p":"47-49","t":"mcq","q":"Which of these types does the book place under “sources not cited”?","o":["The Forgotten Footnote","The Misinformer","The Too-Perfect Paraphrase","The Self-Stealer"],"a":3,"n":"مجموعة sources not cited فيها: Ghost Writer, Photocopy, Potluck Paper, Poor Disguise, Labor of Laziness, Self-Stealer. والباقي تحت sources cited.","en":"I. SOURCES NOT CITED ... 6) “The Self-Stealer”","name":"Types of Plagiarism"},{"sec":13,"p":"47-49","t":"tf","q":"The book says The Resourceful Citer is difficult to spot because the paper looks like any other well-researched document.","a":0,"n":"الـ Resourceful Citer بيوثّق كل حاجة صح، بس مفيش فيه شغل أصلي — وعشان كده بيبان زي أي بحث كويس.","en":"It is sometimes difficult to spot this form of plagiarism because it looks like any other well-researched document.","o":["True","False"],"name":"Types of Plagiarism"},{"sec":14,"p":"50-53","t":"mcq","q":"If the Associate Dean decides, on the basis of the investigation, not to pursue charges, the book says:","o":["the work goes back to the instructor, and a record of the allegation stays in the file","the work is graded by the Associate Dean instead of by the instructor","a disciplinary file is created and kept until the student graduates","the student must submit the work again in a corrected and expanded form"],"a":0,"n":"الحالة التالتة: مفيش اتهام → الشغل يرجع للمدرّس يتصحح، ويتحط record للاتهام والتحقيق في ملف الطالب لحد التخرج، من غير disciplinary file.","en":"If your case does not bring charges and is dismissed, the work is returned to your instructor, and a record of the allegation and investigation is placed in your student file until graduation; no disciplinary file or record is created.","name":"Frequently AQ"},{"sec":14,"p":"50-53","t":"mcq","q":"The informal educational hearing is designed to:","o":["decide whether the student should be expelled from the university","help the student understand the causes of the dishonesty and avoid future charges","let the student contest the evidence before the full committee","replace the instructor's own grading of the work in question"],"a":1,"n":"الـ informal hearing هدفه تعليمي: يفهم الطالب سبب المشكلة وإزاي يمنع تكرارها — بس برضه بيعمل disciplinary record.","en":"The informal hearing is designed to help the student fully understand the nature and causes of the dishonesty, and explore strategies for preventing future charges.","name":"Frequently AQ"},{"sec":15,"p":"54-57","t":"mcq","q":"The book suggests using different coloured fonts, pens or pencils for each source in order to:","o":["make the notes easier to read at a glance","follow the referencing system the instructor requires","clearly distinguish your own ideas from those you found elsewhere","keep the bibliography in alphabetical order"],"a":2,"n":"بند Take Effective Notes: لون مختلف لكل مصدر + فصل أفكارك عن أفكار المصادر + تسجيل الصفحات والـ bibliographic info فورًا.","en":"try using different colored fonts, pens, or pencils for each one, and make sure you clearly distinguish your own ideas from those you found elsewhere.","name":"Preventing Plagiarism"},{"sec":15,"p":"54-57","t":"tf","q":"According to the book, paraphrased passages still require a citation because the ideas came from another source.","a":0,"n":"بند Know how to Paraphrase: الـ paraphrase تغيير كلمات وتركيب، لكن الأفكار لسه من مصدر تاني، فالـ citation واجب.","en":"paraphrased passages still require citation because the ideas came from another source, even though you are putting them in your own words.","o":["True","False"],"name":"Preventing Plagiarism"},{"sec":16,"p":"59-62","t":"mcq","q":"Taking the exact words from an original source is called:","o":["paraphrasing","summarising","attributing","quoting"],"a":3,"n":"الـ quoting = أخذ كلمات المصدر بالحرف. لو عايز الفكرة بس، الكتاب بيقول paraphrase.","en":"Taking the exact words from an original source is called quoting.","name":"Quoting Material"},{"sec":16,"p":"59-62","t":"tf","q":"The book advises quoting as often as possible, so that the essay is well supported by its sources.","a":1,"n":"بالعكس تمامًا: Quote as infrequently as possible — الإكثار من الاقتباس بيسيب مساحة قليلة لأفكارك.","en":"Quote as infrequently as possible. You never want your essay to become a series of connected quotations, because that leaves little room for your own ideas.","o":["True","False"],"name":"Quoting Material"},{"sec":17,"p":"63-64","t":"mcq","q":"When you have quotations within quotations, the book says you should:","o":["switch to single quotation marks for the inner quotation","put the inner quotation between square brackets","set the inner quotation in italics to mark it off","replace the inner quotation with an ellipsis"],"a":0,"n":"الـ embedded quotes: علامات تنصيص مفردة جوه المزدوجة، عشان القارئ يفرّق بين كلامك وكلام المصدر.","en":"When you have “embedded quotes,” or quotations within quotations, you should switch from the normal quotation marks to single quotation marks to show the difference.","name":"Quoting within Quotes"},{"sec":17,"p":"63-64","t":"tf","q":"For a quotation longer than three lines, the book says you should keep the quotation marks around the whole block.","a":1,"n":"الكتاب بيقول العكس: Do NOT use quotation marks for the entire quotation — تغيير الخط والـ double indent كفاية للدلالة على الاقتباس.","en":"Do NOT use quotation marks for the entire quotation - the graphic changes you have made already (changing the font, double indenting, etc.) are enough to indicate that the material is quoted.","o":["True","False"],"name":"Quoting within Quotes"},{"sec":18,"p":"65-70","t":"mcq","q":"The book says authors should include a quotation for one of two reasons: to give the exact wording of a statement that is going to be discussed, or:","o":["to give the reader the full context of the argument being made","to avoid paraphrasing a statement that is already elegant and clear","to show that the source has been consulted in its original form","to save the writer from having to analyse the material"],"a":1,"n":"السببين: (a) تعرض نص هيتم مناقشته بالحرف، (b) تتفادى paraphrase لنص أصلاً صياغته أنيقة وواضحة.","en":"Authors should include quotations for one of two reasons: (a) to give readers the exact wording of a statement that is going to be discussed or (b) to avoid paraphrasing a statement that is already elegant and clear","name":"Quotations"},{"sec":18,"p":"65-70","t":"tf","q":"The book uses the John Adams quotation to show that shortening a quotation can change the meaning of the original.","a":0,"n":"مثال John Adams: الجملة المقتطعة لوحدها بتدي معنى مختلف تمامًا عن النص الكامل — عشان كده التقصير لازم مغيرش المعنى.","en":"When read in context, readers receive an entirely different meaning from the quotation than when the one sentence is read in isolation. Thus, the meaning of quoted material should not be changed or manipulated to meet authors' needs.","o":["True","False"],"name":"Quotations"},{"sec":19,"p":"71-72","t":"mcq","q":"The book names three major styles that include instructions on formatting citations and bibliographies. They are APA, MLA and:","o":["the Harvard Referencing System","the Oxford Standard for Citation","the Chicago Manual of Style","the Turabian Manual of Style"],"a":2,"n":"التلاتة اللي الكتاب بيسميهم: MLA Handbook، Chicago Manual of Style، Publication Manual of the APA.","en":"There are three major styles that include instructions on formatting citations and bibliographies: MLA Handbook for Writers of Research Papers (MLA), Chicago Manual of Style, Publication Manual of the American Psychological Association (APA).","name":"Quick Citation Overview"},{"sec":19,"p":"71-72","t":"tf","q":"The book says that if it is not clear to you which citation style is appropriate for your assignment, you should ask your professor.","a":0,"n":"آخر سطر في القسم: لو مش واضح، اسأل الأستاذ — وممكن تكون على الـ syllabus أو موقع القسم.","en":"If it isn't clear to you which style is appropriate for your assignment, ask your professor.","o":["True","False"],"name":"Quick Citation Overview"},{"sec":20,"p":"73-74","t":"mcq","q":"A citation gives the reader the information necessary to find the source again. The book's list includes the author, the title, the publisher, the page numbers, and:","o":["the date you first read the source","the date the assignment citing it was submitted","the date the source was added to the reading list","the date your copy of the source was published"],"a":3,"n":"قائمة الكتاب: المؤلف، العنوان، اسم ومكان الناشر، تاريخ نسختك، وأرقام الصفحات اللي بتستخدمها.","en":"It also gives your readers the information necessary to find that source again, including: information about the author ... the title of the work ... the name and location of the company that published your copy of the source ... the date your copy was published ... the page numbers of the material you are borrowing.","name":"What is Citation?"},{"sec":20,"p":"73-74","t":"tf","q":"According to the book, citing sources makes your work seem less original.","a":1,"n":"الكتاب بيجاوب: Not at all — الـ citation بيساعد القارئ يفرّق أفكارك عن أفكار المصادر، وده بيبرز أصالتك.","en":"Not at all. On the contrary, citing sources actually helps your reader distinguish your ideas from those of your sources. This will actually emphasize the originality of your own work.","o":["True","False"],"name":"What is Citation?"},{"sec":21,"p":"75","t":"mcq","q":"When you are citing a source only to make a minor point, the book says you may consider using:","o":["parenthetical references, footnotes, or endnotes in the text","the author and the work in a sentence that introduces the citation","a works consulted page standing on its own","an annotated bibliography instead of a citation"],"a":0,"n":"لو المصدر مهم لأفكارك: اذكره في جملة. لو نقطة صغيرة: parenthetical references أو footnotes أو endnotes.","en":"If your sources are very important to your ideas, you should mention the author and work in a sentence that introduces your citation. If, however, you are only citing the source to make a minor point, you may consider using parenthetical references, footnotes, or endnotes in the text.","name":"How Do I Cite Sources?"},{"sec":21,"p":"75","t":"tf","q":"The book says the form of citation is the same in every discipline, so a psychology paper and an English paper use the same form.","a":1,"n":"الكتاب: لكل تخصص شكل — psychology غير English — وفي الآخر ارجع لتعليمات المدرّس.","en":"There are also different forms of citation for different disciplines. For example, when you cite sources in a psychology paper you would probably use a different form of citation than you might in a paper for an English class.","o":["True","False"],"name":"How Do I Cite Sources?"},{"sec":22,"p":"78-79","t":"mcq","q":"Citing sources consists of two parts: noting the specific source for the material in the text, and:","o":["adding a footnote at the bottom of every page of the paper","giving complete bibliographic information in the reference list","listing every source you read, whether you used it or not","numbering the quotations in the order in which they appear"],"a":1,"n":"جزئين: الإشارة للمصدر في النص + المعلومات الببليوغرافية الكاملة في قائمة المراجع.","en":"Citing sources consists of two parts: noting the specific source for the material in text and giving complete bibliographic information in the reference list of the work.","name":"Citing Sources"},{"sec":22,"p":"78-79","t":"tf","q":"A content note contains additional sources for the information given, or evaluative comments about the sources cited.","a":1,"n":"ده تعريف الـ bibliographic note. أما الـ content note ففيه شرح وتفصيل مش مناسب للنص الأساسي.","en":"Content notes contain explanations, elaborations, or discussions not suitable for inclusion in the main text. Bibliographic notes contain additional sources for the information given, evaluative comments about the sources cited ...","o":["True","False"],"name":"Citing Sources"},{"sec":23,"p":"81-84","t":"mcq","q":"The only real difference between footnotes and endnotes, according to the book, is:","o":["footnotes must give page numbers, while endnotes must not","endnotes may cite sources, while footnotes may only comment","placement: footnotes at the bottom of the page, endnotes at the end","footnotes are used in MLA, while endnotes are used in APA"],"a":2,"n":"الفرق في المكان بس. الـ footnotes أقرب لعين القارئ، والـ endnotes أقل إزعاجًا لانسياب الورقة.","en":"The only real difference is placement – footnotes appear at the bottom of the relevant page, while endnotes all appear at the very end of your document.","name":"What are Footnotes?"},{"sec":23,"p":"81-84","t":"tf","q":"In a bibliography you cite only the sources that you referred to in your footnotes or endnotes.","a":1,"n":"الـ bibliography فيها كل المصادر اللي بحثت فيها، حتى اللي مقتبستش منها في النص — عشان كده ممكن تحتوي مصادر زيادة.","en":"In a bibliography, you are citing all of the sources that you researched, whether they relate to any specific part of your paper or not.","o":["True","False"],"name":"What are Footnotes?"},{"sec":24,"p":"90-100","t":"mcq","q":"The book says to use MLA Style for subjects related to:","o":["the social sciences, such as business, criminal justice and economics","the natural sciences, such as biology, chemistry and physics","medical subjects, including nursing and clinical psychology","the humanities and liberal arts, such as literature and media studies"],"a":3,"n":"MLA للـ humanities وliberal arts؛ وAPA للـ social sciences (business, criminal justice, economics, law, nursing, psychology).","en":"Use MLA Style for subjects related to the humanities and liberal arts, such as literature, mass communications, and media studies.","name":"Choosing Your Style"},{"sec":24,"p":"90-100","t":"mcq","q":"With APA Style, the in-text citation includes the last name of the author(s) and:","o":["the year of publication","the page number only","the author's full first name","the title of the work"],"a":0,"n":"APA: الاسم + السنة (+ الصفحة). وMLA: الاسم + رقم الصفحة، من غير سنة — لأن عمر المصدر مش حاسم في الـ humanities.","en":"With APA Style, you also include the year of publication. With MLA Style, you include the page number of the information you cited along with the name of the author(s), but you do not include the year of publication.","name":"Choosing Your Style"},{"sec":24,"p":"90-100","t":"tf","q":"APA Style requires an abstract page, while MLA Style does not.","a":0,"n":"من جدول الفروق: APA عنده abstract page وtitle page، وMLA لأ.","en":"APA Style requires an abstract page, while MLA Style does not.","o":["True","False"],"name":"Choosing Your Style"},{"sec":25,"p":"110-113","t":"mcq","q":"When citing a Web site, the third edition of the MLA Style Manual now allows writers to:","o":["omit the author's name if the Web site is well known","eliminate the URL if the reader can easily find the site another way","replace the date of access with the date of publication","put the URL in place of the title of the Web site"],"a":1,"n":"الـ URL بقى اختياري في الطبعة التالتة، لأن الروابط بتتغير؛ لو هتكتبه، حطه بين <>.","en":"the third edition of the MLA Style Manual now allows writers to eliminate the URL, or Web address, if the reader of the paper can easily find the Web site through the other information listed when citing the source.","name":"Non-traditional Sources in MLA"},{"sec":25,"p":"110-113","t":"mcq","q":"If no date is available for the Web page you are citing, MLA Style uses:","o":["the date of access in place of the date","n.p. in place of the date","n.d. in place of the date","the copyright year of the Web site"],"a":2,"n":"n.d. = no date. والكتاب بيشترط كمان كلمة Web بعد تاريخ الإنشاء، وتاريخ الزيارة.","en":"If no date is available, use n.d. in place of the date.","name":"Non-traditional Sources in MLA"},{"sec":26,"p":"119-123","t":"mcq","q":"Each entry on the MLA Works Cited page has a hanging indention, which means:","o":["the first line is indented, and the later lines are flush left","every line of the entry is indented by one-half inch","the entry is centred between the left and right margins","the first line is flush left, and each later line is indented one-half inch"],"a":3,"n":"Hanging indention: أول سطر لازق في الهامش الشمال، وباقي السطور متزحزحة نص بوصة.","en":"Each source should have a hanging indention, meaning the first line is flush left, and each subsequent line for the source should be indented one-half inch.","name":"How to Cite Sources in MLA"},{"sec":26,"p":"119-123","t":"mcq","q":"In an MLA in-text citation with one known author, the author's name and the page number are placed inside the parentheses:","o":["with no punctuation between them","with a comma between them","with a semicolon between them","with the word page between them"],"a":0,"n":"MLA: (Johnson 16) — من غير أي علامة بين الاسم والصفحة. الـ comma بتاعة APA (Schlosser, 2001, p. 15).","en":"Place the source material inside parentheses immediately after the material you need to source. Do not separate the author's name and the page number with any punctuation.","name":"How to Cite Sources in MLA"},{"sec":27,"p":"124-128","t":"mcq","q":"In MLA Style, a separate title page is:","o":["required for every paper, whatever its length","optional, though almost certainly advisable for a thesis or dissertation","required only when the paper has an abstract","forbidden, because the title must appear on the first page of the text"],"a":1,"n":"MLA: الـ title page اختياري (بخلاف APA اللي بيطلبه)، لكن في الرسائل العلمية يُفضّل.","en":"MLA Style makes a title page an optional choice for the writer ... If you're writing an extremely formal paper, such as a thesis or dissertation, you almost certainly should include a separate title page.","name":"What Pages Do I Need?"},{"sec":27,"p":"124-128","t":"mcq","q":"If you include the title and your details on the first page of the main text instead of a separate title page, the book says that page:","o":["should be left unnumbered, like a separate title page","should be numbered with the roman numeral i","should be numbered like the rest of the main text","should be numbered only if the paper has a table of contents"],"a":2,"n":"لو العنوان على أول صفحة من النص، لازم تترقم. أما الـ separate title page فمش بتترقم.","en":"If you include the title on the first page of the main text, you should number it, but this format is limited to a less formal paper.","name":"What Pages Do I Need?"},{"sec":28,"p":"129-132","t":"mcq","q":"MLA Style requires margins of:","o":["1 inch on the left and 1.5 inches on the right","1.5 inches on all four sides of the paper","2 inches at the top and 1 inch elsewhere","1 inch on all four sides of the paper"],"a":3,"n":"هوامش بوصة من الأربع جهات، والحاجة الوحيدة اللي بتطلع بره الهوامش هي أرقام الصفحات.","en":"All four sides of the MLA paper -- top, bottom, right, and left -- require a margin of 1 inch. The only items that should appear outside the margins are the page numbers.","name":"How to Format a Paper in MLA"},{"sec":28,"p":"129-132","t":"tf","q":"With the third edition of the MLA Style Manual, published works should be underlined rather than italicised.","a":1,"n":"العكس: الطبعة التالتة ألغت الـ underlining، وبقى كل الأعمال المنشورة تتعمل italics.","en":"With the third edition of the MLA Style Manual, the new guidelines have eliminated the use of underlining. Now italicize all published works, rather than using underlining.","o":["True","False"],"name":"How to Format a Paper in MLA"}];
+  var KEY = "full-exam-v1";
+  var N = DATA.length;
+  var answers = new Array(N).fill(null);
+  var qs = document.getElementById("qs");
+  var nodes = [];
+
+  function el(tag, cls, txt){
+    var d = document.createElement(tag);
+    if(cls) d.className = cls;
+    if(txt != null) d.textContent = txt;
+    return d;
+  }
+  function letters(i){ return "ABCD".charAt(i); }
+  var ARD = "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669";
+  function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return ARD.charAt(+d); }); }
+
+  function save(){
+    try{ localStorage.setItem(KEY, JSON.stringify({a:answers, ts:Date.now()})); return true; }
+    catch(e){ return false; }
+  }
+  function load(){
+    try{
+      var raw = localStorage.getItem(KEY);
+      if(!raw) return null;
+      var o = JSON.parse(raw);
+      return (o && Array.isArray(o.a)) ? o : null;
+    }catch(e){ return null; }
+  }
+  function clearStore(){ try{ localStorage.removeItem(KEY); }catch(e){} }
+
+  function buildAll(){
+    qs.innerHTML = "";
+    nodes = [];
+    DATA.forEach(function(q, qi){
+      var card = el("article", "card q");
+      card.id = "q" + (qi + 1);
+
+      var top = el("div", "q-top");
+      top.appendChild(el("span", "num", String(qi + 1)));
+      top.appendChild(el("span", "tag", q.name + " \u00b7 p. " + q.p));
+      card.appendChild(top);
+
+      card.appendChild(el("p", "qt", q.q));
+
+      var box = el("div", "opts");
+      q.o.forEach(function(txt, oi){
+        var b = el("button", "opt" + (q.t === "tf" ? " tf" : ""));
+        b.type = "button";
+        if(q.t !== "tf") b.appendChild(el("span", "k", letters(oi)));
+        b.appendChild(el("span", "tx", txt));
+        b.appendChild(el("span", "mk", ""));
+        b.addEventListener("click", function(){ pick(qi, oi); });
+        box.appendChild(b);
+      });
+      card.appendChild(box);
+
+      var fb = el("div", "fb");
+      card.appendChild(fb);
+
+      qs.appendChild(card);
+      nodes.push({card:card, opts:box.children, fb:fb});
+    });
+  }
+
+  function pick(qi, oi){
+    if(answers[qi] !== null) return;
+    answers[qi] = oi;
+    paint(qi);
+    save();
+    updateBar();
+    if(answers.indexOf(null) === -1){
+      window.setTimeout(function(){
+        document.getElementById("result").scrollIntoView({behavior:"smooth", block:"center"});
+      }, 420);
+    }
+  }
+
+  function paint(qi){
+    var q = DATA[qi], n = nodes[qi], a = answers[qi];
+    if(a === null || !n) return;
+    var right = (a === q.a);
+    n.card.classList.add("done", right ? "good" : "bad");
+    for(var i = 0; i < n.opts.length; i++){
+      var b = n.opts[i];
+      if(i === q.a){ b.classList.add("ok"); b.querySelector(".mk").textContent = "\u2713"; }
+      else if(i === a){ b.classList.add("no"); b.querySelector(".mk").textContent = "\u2717"; }
+      b.disabled = true;
+    }
+    var fb = n.fb;
+    fb.className = "fb on " + (right ? "ok" : "no");
+    fb.appendChild(el("div", "h", right ? "\u0635\u062d \u2713" : "\u063a\u0644\u0637 \u2717"));
+    if(!right){
+      var key = (q.t === "tf") ? (q.a === 0 ? "True" : "False") : (letters(q.a) + ") " + q.o[q.a]);
+      var kl = el("div", "key");
+      kl.setAttribute("dir", "ltr");
+      kl.textContent = key;
+      fb.appendChild(kl);
+    }
+    fb.appendChild(el("div", "n", q.n));
+    if(q.en){
+      var src = el("div", "src");
+      src.setAttribute("dir", "ltr");
+      src.textContent = "\u201c" + q.en + "\u201d";
+      fb.appendChild(src);
+    }
+    var pg = el("span", "pg");
+    pg.innerHTML = "\u0635 <bdi dir=\"ltr\">" + q.p + "</bdi>";
+    fb.appendChild(pg);
+  }
+
+  function score(){
+    var s = 0, done = 0, wrong = [];
+    answers.forEach(function(a, i){
+      if(a === null) return;
+      done++;
+      if(a === DATA[i].a) s++; else wrong.push(i + 1);
+    });
+    return {s:s, done:done, wrong:wrong};
+  }
+
+  function updateBar(){
+    var r = score();
+    document.getElementById("scoreChip").innerHTML = r.s + "<i> / " + N + "</i>";
+    document.getElementById("progBar").style.width = (r.done / N * 100) + "%";
+    document.getElementById("bigScore").innerHTML = r.s + "<span> / " + N + "</span>";
+    var pctEl = document.getElementById("pct");
+    if(r.done === 0){ pctEl.textContent = "\u0644\u0633\u0647 \u0645\u0627 \u062c\u0627\u0648\u0628\u062a\u0634"; }
+    else {
+      pctEl.textContent = ar(r.done) + " \u0645\u0646 " + ar(N) + " \u0645\u062a\u062c\u0627\u0648\u0628 \u00b7 " + ar(Math.round(r.s / N * 100)) + "\u066a" + (r.done < N ? " \u00b7 \u0643\u0645\u0651\u0644 \u0627\u0644\u0628\u0627\u0642\u064a" : "");
+    }
+    var wb = document.getElementById("wrongBox");
+    wb.innerHTML = "";
+    if(r.done === 0) return;
+    if(r.wrong.length === 0){
+      var ok = el("div", "wchips");
+      ok.appendChild(el("span", "wchip ok", "\u0643\u0644 \u0627\u0644\u0623\u0633\u0626\u0644\u0629 \u0635\u062d \ud83c\udf89"));
+      wb.appendChild(ok);
+      return;
+    }
+    wb.appendChild(el("div", "", "\u0627\u0644\u0623\u0633\u0626\u0644\u0629 \u0627\u0644\u063a\u0644\u0637 (" + ar(r.wrong.length) + ") \u2014 \u062f\u0648\u0633 \u0639\u0644\u0649 \u0627\u0644\u0631\u0642\u0645 \u062a\u0631\u0648\u062d \u0644\u0647:"));
+    var chips = el("div", "wchips");
+    r.wrong.forEach(function(num){
+      var a = el("a", "wchip", String(num));
+      a.href = "#q" + num;
+      chips.appendChild(a);
+    });
+    wb.appendChild(chips);
+  }
+
+  function resultText(){
+    var r = score();
+    var lines = [];
+    lines.push("\u0627\u0645\u062a\u062d\u0627\u0646 \u0634\u0627\u0645\u0644 \u2014 \u0645\u0646\u0627\u0647\u062c \u0627\u0644\u0628\u062d\u062b (\u0627\u0644\u0643\u062a\u0627\u0628 \u0643\u0627\u0645\u0644\u060c \u0635 3-132)");
+    lines.push("\u0627\u0644\u062f\u0631\u062c\u0629: " + r.s + " / " + N + " \u2014 " + Math.round(r.s / N * 100) + "%");
+    lines.push("\u0645\u062a\u062c\u0627\u0648\u0628: " + r.done + " \u0645\u0646 " + N);
+    lines.push(r.wrong.length ? ("\u0627\u0644\u0623\u0633\u0626\u0644\u0629 \u0627\u0644\u063a\u0644\u0637: " + r.wrong.join("\u060c ")) : "\u0643\u0644 \u0627\u0644\u0623\u0633\u0626\u0644\u0629 \u0635\u062d.");
+    return lines.join("\n");
+  }
+
+  function toast(msg){
+    var t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("on");
+    window.clearTimeout(toast._t);
+    toast._t = window.setTimeout(function(){ t.classList.remove("on"); }, 2100);
+  }
+
+  function copyText(txt){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(txt);
+    }
+    return new Promise(function(res, rej){
+      try{
+        var ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-1000px";
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, txt.length);
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        ok ? res() : rej(new Error("copy failed"));
+      }catch(e){ rej(e); }
+    });
+  }
+
+  function hardReset(){
+    answers = new Array(N).fill(null);
+    clearStore();
+    var box = document.getElementById("restore");
+    box.className = "";
+    box.innerHTML = "";
+    buildAll();
+    updateBar();
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+
+  document.getElementById("copyBtn").addEventListener("click", function(){
+    if(score().done === 0){ toast("\u062c\u0627\u0648\u0628 \u0627\u0644\u0623\u0648\u0644 \u0648\u0628\u0639\u062f\u064a\u0646 \u0627\u0646\u0633\u062e \u0627\u0644\u0646\u062a\u064a\u062c\u0629"); return; }
+    copyText(resultText()).then(function(){
+      toast("\u0627\u062a\u0646\u0633\u062e\u062a \u2014 \u0627\u0644\u0635\u0642\u0647\u0627 \u0641\u064a \u0627\u0644\u0634\u0627\u062a");
+    }).catch(function(){
+      toast("\u0627\u0644\u0646\u0633\u062e \u0645\u0634 \u0634\u063a\u0627\u0644\u060c \u0627\u062e\u062a\u0627\u0631 \u0627\u0644\u0646\u0635 \u0648\u0627\u0646\u0633\u062e\u0647");
+    });
+  });
+
+  document.getElementById("resetBtn").addEventListener("click", function(){
+    if(!window.confirm("\u062a\u0645\u0633\u062d \u0643\u0644 \u0625\u062c\u0627\u0628\u0627\u062a\u0643 \u0648\u062a\u0628\u062f\u0623 \u0645\u0646 \u0627\u0644\u0623\u0648\u0644\u061f")) return;
+    hardReset();
+  });
+
+  buildAll();
+  updateBar();
+
+  var saved = load();
+  if(saved){
+    var restored = 0;
+    saved.a.forEach(function(a, i){
+      if(typeof a === "number" && a >= 0 && a < DATA[i].o.length){ answers[i] = a; restored++; }
+    });
+    if(restored){
+      for(var i = 0; i < N; i++) if(answers[i] !== null) paint(i);
+      var r = score();
+      var box = document.getElementById("restore");
+      box.className = "on";
+      box.innerHTML = "\u0627\u0633\u062a\u0643\u0645\u0644\u062a \u0645\u062d\u0627\u0648\u0644\u062a\u0643 \u0627\u0644\u0645\u062d\u0641\u0648\u0638\u0629: <bdi dir=\"ltr\"><b>" + r.s + " / " + N + "</b></bdi> \u0635\u062d\u060c \u0648" + ar(r.done) + " \u0633\u0624\u0627\u0644 \u0645\u062a\u062c\u0627\u0648\u0628.";
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = "\u0627\u0645\u0633\u062d\u0647\u0627 \u0648\u0627\u0628\u062f\u0623 \u0645\u0646 \u0627\u0644\u0623\u0648\u0644";
+      b.addEventListener("click", function(){
+        if(!window.confirm("\u062a\u0645\u0633\u062d \u0643\u0644 \u0625\u062c\u0627\u0628\u0627\u062a\u0643 \u0648\u062a\u0628\u062f\u0623 \u0645\u0646 \u0627\u0644\u0623\u0648\u0644\u061f")) return;
+        hardReset();
+      });
+      box.appendChild(b);
+      updateBar();
+    }
+  }
+})();
+</script>
+</body>
+</html>
